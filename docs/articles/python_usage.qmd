@@ -20,13 +20,11 @@ import because
 import numpy as np
 
 # Simulate some data
-import because
-import numpy as np
 rng = np.random.default_rng(42)
 n   = 1000
 x   = rng.normal(size=n)
-k   = 0.5 * y + rng.normal(size=n)
 y   = 0.7 * x + rng.normal(size=n)
+k   = 0.5 * y + rng.normal(size=n)
 
 result = because.fit(
     equations   = ["y ~ x","k ~ y"],
@@ -36,14 +34,17 @@ result = because.fit(
     num_chains  = 3       
 )
 
-# Posterior summary
-import arviz as az
-idata = az.from_numpyro(result["mcmc"])
-print(az.summary(idata, var_names=["beta_y_x", "alpha_y"]))
-
-# Or with the convienience function because.summary()
+# Posterior summary with the convenience function because.summary()
 because.summary(result)
+
+# Or with ArviZ, from the posterior draws in result["samples"]
+import arviz as az
+idata = az.from_dict({"posterior": result["samples"]})   # ArviZ 1.x
+# idata = az.from_dict(posterior=result["samples"])      # ArviZ 0.x
+print(az.summary(idata, var_names=["beta_y_x", "alpha_y"]))
 ```
+
+`result["samples"]` holds the draws of the model's parameters as arrays whose first two dimensions are chains and samples. `result["mcmc"]` is `None`: the full NumPyro MCMC object is not returned, to keep memory use low.
 
 ## Specifying families
 
