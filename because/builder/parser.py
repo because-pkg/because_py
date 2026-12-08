@@ -55,6 +55,10 @@ class FormulaParser:
     Now supports deterministic nodes: I(A^2), A:B, A*B
     """
     def __init__(self, equations):
+        # A single equation given as a bare string would otherwise be
+        # iterated character by character, silently dropping its terms.
+        if isinstance(equations, str):
+            equations = [equations]
         self.equations = equations
         self.parsed_equations = []
         self.deterministic_terms = {}

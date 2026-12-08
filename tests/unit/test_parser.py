@@ -47,3 +47,16 @@ def test_extract_all_variables():
     parser.parse()
     variables = parser.extract_all_variables()
     assert {"y", "x", "z", "w"}.issubset(variables)
+
+@pytest.mark.unit
+def test_formula_parser_accepts_single_string():
+    # A bare string is one equation, not a sequence of characters.
+    from_str = FormulaParser("y ~ x + z").parse()
+    from_list = FormulaParser(["y ~ x + z"]).parse()
+    assert from_str == from_list
+    assert from_str[0]["fixed"] == ["x", "z"]
+
+@pytest.mark.unit
+def test_get_dsep_equations_accepts_single_string():
+    from because.api import get_dsep_equations
+    assert get_dsep_equations("y ~ x") == get_dsep_equations(["y ~ x"])
