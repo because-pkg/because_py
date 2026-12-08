@@ -93,4 +93,29 @@ because.dsep_summary(dsep_result)
 print(result["model_code"])
 ```
 
-quit
+## Checkpoints
+
+A checkpoint is a copy of the posterior draws that `fit()` saves to disk as soon as sampling finishes, so a long run is not lost if something fails afterwards. Checkpoints are off by default. Turn them on by setting the environment variable `BECAUSE_CHECKPOINT` to `1` (or `true` / `yes`):
+
+```python
+import os
+os.environ["BECAUSE_CHECKPOINT"] = "1"
+
+result = because.fit(
+    equations = ["y ~ x"],
+    data      = {"x": x, "y": y},
+)
+print(result["checkpoint_path"])   # e.g. /tmp/because_checkpoint_k3j9x2ab.npz
+```
+
+`fit()` reads the variable on every call, so you can switch checkpoints on or off at any point. Each fit writes its own `.npz` file to the system temporary folder (`tempfile.gettempdir()`), never to the working directory, and returns its path as `result["checkpoint_path"]`. The key is absent when checkpoints are off. Load the draws with NumPy:
+
+```python
+import numpy as np
+
+draws = np.load(result["checkpoint_path"])
+draws.files          # parameter names
+draws["beta_y_x"]    # array of shape (chains, samples)
+```
+
+The operating system cleans up its temporary folder from time to time, so copy the file elsewhere if you want to keep it.
