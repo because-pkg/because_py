@@ -14,6 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Documentation
 * **Checkpoints are documented**: the Python usage article explains `BECAUSE_CHECKPOINT`, `result["checkpoint_path"]` and how to load the `.npz` file; the R usage article points R users to `options(because.checkpoint = TRUE)`. Also removed a stray `quit` line at the end of the Python usage article.
+* **Python usage example fixed**: the basic example computed `k` from `y` before `y` was defined, and loaded the draws into ArviZ from `result["mcmc"]`, which is `None` since 1.0.0. It now builds them from `result["samples"]`, with one line for ArviZ 1.x and one for 0.x.
 
 ---
 
