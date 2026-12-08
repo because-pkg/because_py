@@ -278,8 +278,11 @@ def fit(
         # Written to the system temporary directory, never the working directory.
         if os.environ.get("BECAUSE_CHECKPOINT", "").strip().lower() in ("1", "true", "yes"):
             try:
-                checkpoint_path = os.path.join(tempfile.gettempdir(), "because_checkpoint_samples.npz")
-                np.savez_compressed(checkpoint_path, **filtered_samples)
+                # A unique file per fit, so that fits never overwrite each other.
+                fd, checkpoint_path = tempfile.mkstemp(prefix="because_checkpoint_", suffix=".npz")
+                with os.fdopen(fd, "wb") as fh:
+                    np.savez_compressed(fh, **filtered_samples)
+                results["checkpoint_path"] = checkpoint_path
             except Exception:
                 pass
 
