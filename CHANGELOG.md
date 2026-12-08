@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [1.0.1] - 2026-12-08
+
+### Changed
+* **Samples checkpoint is now opt-in**: `fit()` no longer writes `because_checkpoint_samples.npz` to the working directory after every fit. Set the environment variable `BECAUSE_CHECKPOINT=1` (or `true` / `yes`) to enable it (#1).
+* **One checkpoint file per fit**: when enabled, each fit writes its checkpoint to a new file in the system temporary directory (`because_checkpoint_<random>.npz`), so fits can no longer overwrite or corrupt each other's checkpoint. The file's path is returned as `results["checkpoint_path"]` (#2).
+
+---
+
 ## [1.0.0] - 2026-11-11
 
 ### Performance & Memory Optimizations
