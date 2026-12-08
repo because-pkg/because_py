@@ -4,6 +4,8 @@ and d-separation tests.
 """
 
 import warnings
+import os
+import tempfile
 import numpy as np
 
 from .builder import FormulaParser, CausalGraph, NumPyroBuilder
@@ -272,11 +274,14 @@ def fit(
                 if val_arr.shape[-1] <= 50:
                     filtered_samples[param_name] = val_arr
 
-        # Emergency auto-save to disk: guarantees MCMC draws are preserved even if R post-processing fails
-        try:
-            np.savez_compressed("because_checkpoint_samples.npz", **filtered_samples)
-        except Exception:
-            pass
+        # Optional checkpoint of the draws, opt-in via BECAUSE_CHECKPOINT=1.
+        # Written to the system temporary directory, never the working directory.
+        if os.environ.get("BECAUSE_CHECKPOINT", "").strip().lower() in ("1", "true", "yes"):
+            try:
+                checkpoint_path = os.path.join(tempfile.gettempdir(), "because_checkpoint_samples.npz")
+                np.savez_compressed(checkpoint_path, **filtered_samples)
+            except Exception:
+                pass
 
         results["samples"] = filtered_samples
         results["mcmc"] = None  # Do not serialize heavy JAX MCMC object with all internal traces across reticulate
