@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="because_py",
-    version="1.0.0",
+    version="1.0.1",
     description="Python NumPyro backend for the R 'because' package",
     author="because-pkg",
     url="https://github.com/because-pkg/because_py",
