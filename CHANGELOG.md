@@ -12,6 +12,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 * **A single equation passed as a plain string was silently mangled**: `fit("y ~ x", ...)` and `get_dsep_equations("y ~ x")` iterated over the string character by character and dropped every term. A bare string is now treated as a one-equation list, the same as `["y ~ x"]`. Calls from the R package were not affected, since `because` 1.10.1 always passes a list.
 
+### Documentation
+* **Checkpoints are documented**: the Python usage article explains `BECAUSE_CHECKPOINT`, `result["checkpoint_path"]` and how to load the `.npz` file; the R usage article points R users to `options(because.checkpoint = TRUE)`. Also removed a stray `quit` line at the end of the Python usage article.
+
 ---
 
 ## [1.0.1] - 2026-12-08
