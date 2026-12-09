@@ -9,12 +9,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+* **The checkpoint is written before WAIC**: with `BECAUSE_CHECKPOINT=1`, `fit()` now saves the `.npz` checkpoint right after sampling, before WAIC is calculated. Before, it was written after WAIC, so a run that failed or was interrupted during WAIC (the most memory-hungry step) lost its draws despite checkpointing. The checkpoint holds the same draws as before.
+
 ### Fixed
 * **A single equation passed as a plain string was silently mangled**: `fit("y ~ x", ...)` and `get_dsep_equations("y ~ x")` iterated over the string character by character and dropped every term. A bare string is now treated as a one-equation list, the same as `["y ~ x"]`. Calls from the R package were not affected, since `because` 1.10.1 always passes a list.
 
 ### Documentation
 * **Checkpoints are documented**: the Python usage article explains `BECAUSE_CHECKPOINT`, `result["checkpoint_path"]` and how to load the `.npz` file; the R usage article points R users to `options(because.checkpoint = TRUE)`. Also removed a stray `quit` line at the end of the Python usage article.
 * **Python usage example fixed**: the basic example computed `k` from `y` before `y` was defined, and loaded the draws into ArviZ from `result["mcmc"]`, which is `None` since 1.0.0. It now builds them from `result["samples"]`, with one line for ArviZ 1.x and one for 0.x.
+* **Checkpoint timing described accurately**: the usage articles said the checkpoint was saved "as soon as sampling finishes". They now give the exact save points of the `.npz` and `.rds` files, and say that a checkpoint only helps with failures after its file is written.
 
 ---
 

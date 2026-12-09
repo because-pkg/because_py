@@ -96,7 +96,7 @@ print(result["model_code"])
 
 ## Checkpoints
 
-A checkpoint is a copy of the posterior draws that `fit()` saves to disk as soon as sampling finishes, so a long run is not lost if something fails afterwards. Checkpoints are off by default. Turn them on by setting the environment variable `BECAUSE_CHECKPOINT` to `1` (or `true` / `yes`):
+A checkpoint is a copy of the posterior draws that `fit()` saves to disk right after sampling, before WAIC is calculated and before the results are returned. If something fails after the file is written (for example, WAIC running out of memory), the draws can be loaded from it instead of re-running the MCMC. A failure during sampling itself is not covered: nothing is saved until sampling has finished. Checkpoints are off by default. Turn them on by setting the environment variable `BECAUSE_CHECKPOINT` to `1` (or `true` / `yes`):
 
 ```python
 import os
