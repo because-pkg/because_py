@@ -240,3 +240,15 @@ cat(fit_numpyro$numpyro_code)
 ```
 
 This is useful for verification, customisation, and teaching.
+
+## Checkpoints
+
+To save a copy of the posterior draws to a temporary file as soon as sampling finishes, set this option before calling `because()`:
+
+```r
+options(because.checkpoint = TRUE)
+```
+
+Each NumPyro fit then writes an `.rds` file (from R) and an `.npz` file (from because_py) to temporary folders, and a message gives both paths. Use the R option rather than `Sys.setenv(BECAUSE_CHECKPOINT = "1")`: Python keeps its own copy of the environment, so a variable set from R after Python has started does not reach it. See "Checkpoints (NumPyro engine)" in `?because` for details.
+
+In `because` 1.10.1 the option controls only the `.rds` file; from the next release it also turns on the `.npz` file.

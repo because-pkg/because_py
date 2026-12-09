@@ -84,6 +84,8 @@ Full documentation including articles and API reference:
 
 For release notes and version history, see **[CHANGELOG.md](CHANGELOG.md)**.
 
+To save the posterior draws to a temporary file during long runs, see "Checkpoints" in the [Python usage article](https://because-pkg.github.io/because_py/articles/python_usage.html) or, from R, "Checkpoints (NumPyro engine)" in `?because`.
+
 For the R package documentation:
 **[because-pkg.github.io](https://because-pkg.github.io)**
 
