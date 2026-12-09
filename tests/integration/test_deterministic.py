@@ -27,8 +27,8 @@ def test_deterministic_terms():
         quiet=True
     )
 
-    assert "mcmc" in results
-    samples = results["mcmc"].get_samples()
+    # fit() returns the draws in "samples"; "mcmc" is None since 1.0.0.
+    samples = results["samples"]
     # Check interaction and polynomial coefficients
     assert "beta_y_x_x_z" in samples or any("x_x_z" in k for k in samples)
     assert "beta_w_x_pow_2" in samples or any("x_pow_2" in k for k in samples)
