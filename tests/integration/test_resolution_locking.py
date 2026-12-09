@@ -30,7 +30,8 @@ def test_resolution_locking():
     # Growth is coarse (5 years), Mass is length 100.
     # The compiler automatically aggregates Mass to length 5.
     res = fit(["Growth ~ Mass"], data=data, num_warmup=150, num_samples=200, quiet=True)
-    samples = res["mcmc"].get_samples()
+    # fit() returns the draws in "samples"; "mcmc" is None since 1.0.0.
+    samples = res["samples"]
     assert "beta_Growth_Mass" in samples
     beta = float(np.mean(samples["beta_Growth_Mass"]))
     assert 1.0 < beta < 3.0

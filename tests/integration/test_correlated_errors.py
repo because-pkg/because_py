@@ -38,8 +38,8 @@ def test_correlated_errors():
         quiet=True
     )
 
-    assert "mcmc" in res
-    samples = res["mcmc"].get_samples()
+    # fit() returns the draws in "samples"; "mcmc" is None since 1.0.0.
+    samples = res["samples"]
     assert "beta_y_x" in samples
     assert "sigma_y_species" in samples
     beta_est = float(np.mean(samples["beta_y_x"]))
