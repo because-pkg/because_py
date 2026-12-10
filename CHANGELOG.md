@@ -9,7 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+---
+
+## [1.0.1] - 2026-12-10
+
 ### Changed
+* **Samples checkpoint is now opt-in**: `fit()` no longer writes `because_checkpoint_samples.npz` to the working directory after every fit. Set the environment variable `BECAUSE_CHECKPOINT=1` (or `true` / `yes`) to enable it (#1).
+* **One checkpoint file per fit**: when enabled, each fit writes its checkpoint to a new file in the system temporary directory (`because_checkpoint_<random>.npz`), so fits can no longer overwrite or corrupt each other's checkpoint. The file's path is returned as `results["checkpoint_path"]` (#2).
 * **The checkpoint is written before WAIC**: with `BECAUSE_CHECKPOINT=1`, `fit()` now saves the `.npz` checkpoint right after sampling, before WAIC is calculated. Before, it was written after WAIC, so a run that failed or was interrupted during WAIC (the most memory-hungry step) lost its draws despite checkpointing. The checkpoint holds the same draws as before.
 
 ### Fixed
@@ -19,14 +25,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * **Checkpoints are documented**: the Python usage article explains `BECAUSE_CHECKPOINT`, `result["checkpoint_path"]` and how to load the `.npz` file; the R usage article points R users to `options(because.checkpoint = TRUE)`. Also removed a stray `quit` line at the end of the Python usage article.
 * **Python usage example fixed**: the basic example computed `k` from `y` before `y` was defined, and loaded the draws into ArviZ from `result["mcmc"]`, which is `None` since 1.0.0. It now builds them from `result["samples"]`, with one line for ArviZ 1.x and one for 0.x.
 * **Checkpoint timing described accurately**: the usage articles said the checkpoint was saved "as soon as sampling finishes". They now give the exact save points of the `.npz` and `.rds` files, and say that a checkpoint only helps with failures after its file is written.
-
----
-
-## [1.0.1] - 2026-12-08
-
-### Changed
-* **Samples checkpoint is now opt-in**: `fit()` no longer writes `because_checkpoint_samples.npz` to the working directory after every fit. Set the environment variable `BECAUSE_CHECKPOINT=1` (or `true` / `yes`) to enable it (#1).
-* **One checkpoint file per fit**: when enabled, each fit writes its checkpoint to a new file in the system temporary directory (`because_checkpoint_<random>.npz`), so fits can no longer overwrite or corrupt each other's checkpoint. The file's path is returned as `results["checkpoint_path"]` (#2).
 
 ---
 
